@@ -102,7 +102,11 @@ export function Services() {
         ))}
       </div>
 
-      <Reveal delay={0.1} className="mt-12 flex justify-center">
+      <p className="mt-6 text-center text-sm text-subtle">
+        {servicesHeading.currencyNote}
+      </p>
+
+      <Reveal delay={0.1} className="mt-10 flex justify-center">
         <ButtonLink href={serviceInquiryHref("Custom package")} variant="ghost">
           Need something else? Ask for a custom package
         </ButtonLink>
@@ -121,12 +125,7 @@ function CompactPrice({ price }: { price: Service["price"] }) {
     );
   }
 
-  // A tiered service in this row would show its entry price; the slider only
-  // belongs on the lead cards.
-  const { amount, prefix, unit } =
-    "tiers" in price
-      ? { amount: price.tiers[0].amount, prefix: "From", unit: undefined }
-      : price;
+  const { amount, prefix, unit } = price;
 
   return (
     <span className="mt-2 flex items-baseline gap-1.5">

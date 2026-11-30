@@ -87,23 +87,14 @@ export const stats: {
 export const servicesHeading = {
   heading: "What I Offer",
   moreLabel: "Also available",
+  currencyNote: "Currency in INR",
   description:
     "From a full mix to a single fix, here’s how I can help your song.",
 };
 
 /** A price the card can typeset, rather than a pre-formatted sentence. */
-/** One stop on a tiered service's slider. */
-export type ServiceTier = {
-  /** Full, unambiguous phrasing shown above the price. */
-  label: string;
-  /** Short form for the stop marker under the slider. */
-  tick: string;
-  amount: number;
-};
-
 export type ServicePrice =
   | { amount: number; prefix?: string; unit?: string }
-  | { tiers: ServiceTier[] }
   | { onRequest: string };
 
 /**
@@ -119,6 +110,8 @@ export type Service = {
   title: string;
   description: string;
   price: ServicePrice;
+  /** Button label. Defaults to "Book <title>". */
+  cta?: string;
   /** Bullet lines under the price. Detail that used to be crammed into the
    *  price string lives here, where it is scannable. */
   includes?: string[];
@@ -133,19 +126,9 @@ export const services: Service[] = [
     icon: "mixing",
     title: "Mixing & Mastering Bundle",
     description:
-      "Mixing and mastering handled together, so the mix is built with the master in mind. Slide to match your track count.",
-    // Tiers, not one figure: the card renders a slider and the price follows it.
-    // The first tier is what server-rendered HTML shows before hydration.
-    price: {
-      tiers: [
-        { label: "Under 3 tracks", tick: "3", amount: 3500 },
-        { label: "Up to 10 tracks", tick: "10", amount: 7000 },
-        { label: "Up to 30 tracks", tick: "30", amount: 8000 },
-        { label: "Up to 50 tracks", tick: "50", amount: 11000 },
-        { label: "Up to 100 tracks", tick: "100", amount: 15000 },
-        { label: "More than 100 tracks", tick: "100+", amount: 17000 },
-      ],
-    },
+      "Mixing and mastering handled together, so the mix is built with the master in mind.",
+    price: { amount: 15000 },
+    cta: "Book the bundle",
     includes: ["Mixing and mastering together", "Revisions included"],
     group: "song",
     featured: true,
@@ -220,6 +203,11 @@ export type Mix = {
 };
 
 export const mixes: Mix[] = [
+  {
+    title: "Icchai",
+    artist: "Madrashe",
+    youtubeUrl: "https://youtu.be/2GzxEAkklCk",
+  },
   {
     title: "En Tharagai",
     artist: "GS · Music Video",
